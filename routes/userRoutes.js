@@ -18,8 +18,8 @@ router.route('/reg')
     // 아이디 중복 여부 확인
     try{
         let sql = `select * from user where userid='${userid}'`;
-        let [rows] = await bdConn.query(sql)
-        if( rows.lenght > 0) {
+        let [rows] = await dbConn.query(sql)
+        if( rows.length > 0) {
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
         }
@@ -35,7 +35,7 @@ router.route('/reg')
         return res.render('register_res', {error:false, name:name});
     } catch(err) {
         console.error('쿼리 실행 오류:', err);
-        return res.status(400).send('퀴리 실행 오류');
+        return res.status(400).send('쿼리 실행 오류');
     }
 });
 
