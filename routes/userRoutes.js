@@ -24,8 +24,8 @@ router.route('/reg')
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
         }
     } catch(err) {
-        console.error('쿼리 실행 오류:', err);
-        return res.status(400).send('퀴리 실행 오류');
+        console.error('select 쿼리 실행 오류 발생:', err);
+        return res.status(400).send('쿼리 실행 오류');
     }
     // 사용자 추가
     try{
