@@ -1,4 +1,4 @@
-// 환경변수 불러오기
+//환경변수 불러오기
 require('dotenv').config();
 
 // mysql 모듈 불러오기
