@@ -27,7 +27,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json()); // application/json 파싱
 app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencoded 파
 
-
 // 세션 설정
  const session = require('express-session');
  app.use(session({
@@ -41,8 +40,9 @@ app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencod
 
 // 라우터 미들웨이 등록
 app.use('/users', require('./routes/userRoutes'));
+app.use('/board', require('./routes/boardRoutes'));
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
-    console.log('Server is running on port:${PORT}' );
+    console.log(`Server is running on port:${PORT}` );
 });
