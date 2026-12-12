@@ -104,6 +104,7 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
             let sql = `select * from board where idx = ${idx}`;
             let [rows] = await dbConn.query(sql);
             if(rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
+            if (rows[0].userid !== req.session.userid) return res.redirect(`/board/view/${idx}`);
             return res.render('edit', { row: rows[0] });
         }catch(err) {
             console.error(`${idx} 글 번호 조회 오류:`, err);
@@ -114,18 +115,19 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
     // 글 번호 파라메타
     let idx = req.params.idx;
     //post data 가져오기
-    const {userid, title, content} = req.body;
-    if (!userid || !title || !content){
-            return res.status(400).send('필수값이 입력되지 않았습니다.');
+    const {title, content} = req.body;
+    if (!title || !content){
+        return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
     // mysql 연결 불러오기
     let dbConn = require('../db/dbConnect');
     // 글 수정
     try{
-        let sql = `update board set title='${title}', content='${content}' where idx= '${idx}' `;
-        let [results] = await dbConn.query(sql);
-        console.log('글 등록 성공', results);
-        return res.render('edit_res', { error: false});
+        let sql = 'update board set title=?, content=? where idx=? and userid=?';
+        let [results] = await dbConn.query(sql, [title, content, idx, req.session.userid]);
+        if (results.affectedRows == 0) return res.redirect(`/board/view/${idx}`);  // 남의 글이면 수정되지 않음
+        console.log('글 수정 성공', results);
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('업데이트 쿼리 실행 오류:', err);
         return res.render('edit_res', { error: true});
