@@ -12,10 +12,6 @@ const app = express();
 // 포트 설정
 const PORT = Number(process.env.PORT) || 3000;
 
-app.get('/', (req,res) => {
-    res.status(200);
-    res.send('myWebBoard');
-});
 // 뷰 엔진 설정
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -38,9 +34,25 @@ app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencod
     } 
  }));
 
-// 라우터 미들웨이 등록
+// 로그인 검사 함수 (로그인 안 했으면 로그인 페이지로 이동)
+function requireLogin(req, res, next) {
+    if (req.session && req.session.userid) {
+        return next();
+    }
+    return res.redirect('/users/login');
+}
+
+// 루트 경로: 로그인 여부에 따라 분기
+app.get('/', (req, res) => {
+    if (req.session.userid) {
+        return res.redirect('/board/list');
+    }
+    return res.redirect('/users/login');
+});
+
+// 라우터 등록
 app.use('/users', require('./routes/userRoutes'));
-app.use('/board', require('./routes/boardRoutes'));
+app.use('/board', requireLogin, require('./routes/boardRoutes'));
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
