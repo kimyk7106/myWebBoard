@@ -135,8 +135,11 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
 });
 //글 살제
 router.route('/del/:idx')
-.get( (req, res)=>{
+.get(async (req, res)=>{
     let idx = req.params.idx;
+    let dbConn = require('../db/dbConnect');
+    let [rows] = await dbConn.query('select userid from board where idx = ?', [idx]);
+    if (rows.length == 0 || rows[0].userid !== req.session.userid) return res.redirect(`/board/view/${idx}`);
     return res.render('del');
 })
 .post(async (req, res)=>{
@@ -146,9 +149,10 @@ router.route('/del/:idx')
     let dbConn = require('../db/dbConnect');
     // 글 삭제
     try{
-        let sql = `delete from board where idx = ${idx}`;
-        let [results] = await dbConn.query(sql);
-        return res.render('del_res', { error: false});
+        let sql = 'delete from board where idx=? and userid=?';
+        let [results] = await dbConn.query(sql, [idx, req.session.userid]);
+        if (results.affectedRows == 0) return res.redirect(`/board/view/${idx}`);  // 남의 글이면 삭제되지 않음
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('업데이트 쿼리 실행 오류:', err);
         return res.render('del_res', { error: true});
