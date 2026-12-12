@@ -8,7 +8,7 @@ router.route('/write')
     res.render('write');
 })
 .post(async(req,res) =>{
-//post data 가져오기
+    //post data 가져오기
     const {userid, title, content} = req.body;
     if (!userid || !title || !content){
             return res.status(400).send('필수값이 입력되지 않았습니다.');
@@ -102,9 +102,47 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
             console.error(`${idx} 글 번호 조회 오류:`, err);
             return res.status(400).send('글 수정 오류');
         }
-    
 })
 .post(async (req, res)=>{
-    
+    // 글 번호 파라메타
+    let idx = req.params.idx;
+    //post data 가져오기
+    const {userid, title, content} = req.body;
+    if (!userid || !title || !content){
+            return res.status(400).send('필수값이 입력되지 않았습니다.');
+    }
+    // mysql 연결 불러오기
+    let dbConn = require('../db/dbConnect');
+    // 글 수정
+    try{
+        let sql = `update board set title='${title}', content='${content}' where idx= '${idx}' `;
+        let [results] = await dbConn.query(sql);
+        console.log('글 등록 성공', results);
+        return res.render('edit_res', { error: false});
+    } catch(err) {
+        console.error('업데이트 쿼리 실행 오류:', err);
+        return res.render('edit_res', { error: true});
+    }
 });
+//글 살제
+router.route('/del/:idx')
+.get( (req, res)=>{
+    let idx = req.params.idx;
+    return res.render('del');
+})
+.post(async (req, res)=>{
+    let idx = req.params.idx;
+
+    // mysql 연결 불러오기
+    let dbConn = require('../db/dbConnect');
+    // 글 삭제
+    try{
+        let sql = `delete from board where idx = ${idx}`;
+        let [results] = await dbConn.query(sql);
+        return res.render('del_res', { error: false});
+    } catch(err) {
+        console.error('업데이트 쿼리 실행 오류:', err);
+        return res.render('del_res', { error: true});
+    }
+})
 module.exports = router;
