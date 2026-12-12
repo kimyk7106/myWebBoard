@@ -87,7 +87,7 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
             }
             //줄바꿈 처리
             rows[0].content = n12br(rows[0].content);
-            return res.render('view', { row: rows[0], page: page });
+            return res.render('view', { row: rows[0], page: page, loginUser: req.session.userid });
         }catch(err) {
             console.error(`${idx} 글 번호 조회 오류:`, err);
             return res.status(400).send('글 조회 오류');
