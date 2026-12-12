@@ -79,6 +79,11 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
             let sql = `select * from board where idx = ${idx}`;
             let [rows] = await dbConn.query(sql);
             if(rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
+            // 조회수 증가 (글 작성자 본인이 볼 때는 증가하지 않음)
+            if (rows[0].userid !== req.session.userid) {
+                await dbConn.query('update board set hit = hit + 1 where idx = ?', [idx]);
+                rows[0].hit = rows[0].hit + 1;
+            }
             //줄바꿈 처리
             rows[0].content = n12br(rows[0].content);
             return res.render('view', { row: rows[0] });
