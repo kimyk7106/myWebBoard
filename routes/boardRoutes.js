@@ -133,7 +133,7 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
         return res.render('edit_res', { error: true});
     }
 });
-//글 살제
+//글 사ㄱ제
 router.route('/del/:idx')
 .get(async (req, res)=>{
     let idx = req.params.idx;
