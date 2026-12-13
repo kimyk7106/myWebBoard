@@ -13,6 +13,7 @@ body {
     color: #333333;
 }
 
+
 h1 {
     text-align: center;
     color: #4f6bed;
@@ -45,7 +46,6 @@ textarea {
     border: 1px solid #cccccc;
     border-radius: 6px;
     box-sizing: border-box;
-    font-family: inherit;
 }
 
 input[type="submit"],
@@ -68,7 +68,6 @@ button:hover {
     background-color: #3a52c4;
 }
 
-/* 링크 */
 a {
     color: #4f6bed;
     text-decoration: none;
