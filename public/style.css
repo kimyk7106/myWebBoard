@@ -3,27 +3,23 @@ html {
     background-color: #f2f4f7;
 }
 
-/* 내용 전체를 흰색 카드처럼 가운데에 놓기 */
+/* 가운데 정렬하기 */
 body {
-    max-width: 640px;
-    margin: 40px auto;
+    max-width: 600px;
+    margin: 50px auto;
     padding: 30px;
     background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    font-family: 'Malgun Gothic', sans-serif;
+    border-radius: 15px;
     color: #333333;
 }
 
-/* 제목 */
 h1 {
     text-align: center;
     color: #4f6bed;
-    border-bottom: 2px solid #4f6bed;
+    border-bottom: 3px solid #4f6bed;
     padding-bottom: 10px;
 }
 
-/* 표 */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -41,12 +37,6 @@ td {
     border-bottom: 1px solid #e5e7eb;
 }
 
-/* 마우스를 올린 줄 강조 */
-tr:hover {
-    background-color: #f5f7ff;
-}
-
-/* 입력칸 */
 input[type="text"],
 input[type="password"],
 textarea {
@@ -58,7 +48,6 @@ textarea {
     font-family: inherit;
 }
 
-/* 버튼 */
 input[type="submit"],
 input[type="reset"],
 button {
