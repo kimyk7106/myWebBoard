@@ -44,8 +44,8 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
         let [results] = await dbConn.query(sql);
         totalCount = results[0].cnt;
         totalPage = Math.ceil(totalCount/pageCount)
-        if( page < 0 ) page = 0;
         if( page >= totalPage ) page = totalPage-1;
+        if( page < 0 ) page = 0;
         offset = page * pageCount;
     } catch(err) {
         console.error('전체 글 수 조회 오류:', err);
