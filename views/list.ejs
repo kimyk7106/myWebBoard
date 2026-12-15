@@ -39,18 +39,19 @@
         let next = Number(page)+1;
         %>
         <table>
-      <tr>
-        <td width="50%"><a href="/board/write">[글쓰기]</a> <a href="/users/logout">[로그아웃]</a></td>
-        <td width="20%" style="text-align: right;">
-            <% if( prev >= 0) { %>
-            <a href="/board/list/<%=prev %>">[이전]</a>
-            <%} %>
-        </td>
-        <td width="30%">
-            <% if(next < totalPage) { %>
-             <a href="/board/list/<%=next %>">[다음]</a>
-            <% } %>
-        </td>
+        <tr>
+            <td width="50%"><a href="/board/write">[글쓰기]</a> <a href="/users/logout">[로그아웃]</a></td>
+            <td width="20%" style="text-align: right;">
+                <% if( prev >= 0) { %>
+                <a href="/board/list/<%=prev %>">[이전]</a>
+                <%} %>
+            </td>
+            <td width="30%">
+                <% if(next < totalPage) { %>
+                <a href="/board/list/<%=next %>">[다음]</a>
+                <% } %>
+            </td>
+        </tr>
     </table>
 </body>
 </html>
