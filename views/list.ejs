@@ -38,21 +38,25 @@
         let prev = Number(page)-1;
         let next = Number(page)+1;
         %>
-    <table>
+        <table>
       <tr>
-        <td width="33%">
+        <td width="50%"></td>
+        <td width="20%" style="text-align: right;">
             <% if( prev >= 0) { %>
             <a href="/board/list/<%=prev %>">[이전]</a>
             <%} %>
         </td>
-        <td></td>
-        <td width="33%">
+        <td width="30%">
             <% if(next < totalPage) { %>
              <a href="/board/list/<%=next %>">[다음]</a>
             <% } %>
         </td>
       </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td><a href="/board/write">[글쓰기]</a> <a href="/users/logout">[로그아웃]</a></td>
+      </tr>
     </table>
-    <p><a href="/board/write">[글쓰기]</a> <a href="/users/logout">[로그아웃]</a></p>
 </body>
 </html>
