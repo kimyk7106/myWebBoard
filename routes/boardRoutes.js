@@ -36,7 +36,14 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
      let pageCount = 5; //페이지 당 글의 수
      let totalPage = 0; // 전체 페이지 수
      let offset = 0;   //페이지의 시작 글 위치
-    // db 연결
+      // 정렬 기준: 주소의 ?sort= 값을 세션에 기억 (없으면 기억해둔 값, 그것도 없으면 최신순)
+     if (req.query.sort) req.session.sort = req.query.sort;
+     let sort = req.session.sort;
+     let orderBy = 'idx desc';                            // 최신순
+     if (sort === 'old') orderBy = 'idx asc';             // 오래된순
+     if (sort === 'hit') orderBy = 'hit desc, idx desc';  // 조회수 많은 순
+    
+     // db 연결
     let dbConn = require('../db/dbConnect');
     try{
         //전체 글의 수 조회
@@ -54,9 +61,9 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
 
     //페이지 글 목록 조회
     try{
-        let sql = `select idx, userid, reg_data, title, hit from board order by idx desc limit ${offset}, ${pageCount}`;
+        let sql = `select idx, userid, reg_data, title, hit from board order by ${orderBy} limit ${offset}, ${pageCount}`;
         let [rows] = await dbConn.query(sql);
-        return res.render('list', {rows: rows, page: page, totalPage: totalPage, name: req.session.name});
+        return res.render('list', {rows: rows, page: page, totalPage: totalPage, name: req.session.name, loginUser: req.session.userid});
     }
     catch(err) {
         console.error(`${page} 페이지 글 목록 조회 오류:`, err);
